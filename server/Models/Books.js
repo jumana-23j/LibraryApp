@@ -3,17 +3,20 @@ import mongoose from "mongoose";
 // Schema = the structure of every document stored in the "books" collection.
 const BookSchema = mongoose.Schema(
   {
-    title: {
+        title: {
       type: String,
       required: true,
+      trim: true, // removes spaces at the start and the end
     },
     author: {
       type: String,
       required: true,
+      trim: true,
     },
     category: {
       type: String,
       default: "General",
+      trim: true,
     },
     copies: {
       type: Number, // total number of copies the library owns
