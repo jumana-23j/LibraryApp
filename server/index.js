@@ -25,11 +25,10 @@ app.use(cors(corsOptions));
 // NOTE: a template string needs backticks ` ` so the ${...} values are replaced.
 // encodeURIComponent protects special characters (@ : /) inside the password.
 //const connectString = `mongodb+srv://${ENV.DB_USER}:${encodeURIComponent(
- // ENV.DB_PASSWORD
+// ENV.DB_PASSWORD
 //)}@${ENV.DB_CLUSTER}/${ENV.DB_NAME}?retryWrites=true&w=majority&appName=LibraryCluster`;
 //Database connection
-const connectString =
- `mongodb+srv://${ENV.DB_USER}:${ENV.DB_PASSWORD}@${ENV.DB_CLUSTER}/${ENV.DB_NAME}?appName=LibraryCluster`;
+const connectString = `mongodb+srv://${ENV.DB_USER}:${ENV.DB_PASSWORD}@${ENV.DB_CLUSTER}/${ENV.DB_NAME}?appName=LibraryCluster`;
 
 mongoose
   .connect(connectString)
@@ -161,7 +160,7 @@ app.put("/borrowBook/:bookId/", async (req, res) => {
 
     //Check if this member already has the book
     const alreadyBorrowed = bookToUpdate.borrowers.some(
-      (b) => b.userId === userId
+      (b) => b.userId === userId,
     );
 
     if (alreadyBorrowed) {
@@ -172,20 +171,19 @@ app.put("/borrowBook/:bookId/", async (req, res) => {
           $inc: { available: 1 }, // one more copy on the shelf
           $pull: { borrowers: { userId: userId } }, // remove member from borrowers
         },
-        { new: true } // Return the modified document
+        { new: true }, // Return the modified document
       );
 
-            const updatedUser = await UserModel.findOneAndUpdate(
-        { _id: userId },
-        { $inc: { booksBorrowed: 1 } },
-        { new: true }
-      );
-
-      res.json({
-        book: updatedBook,
-        user: updatedUser,
-        msg: "Book borrowed.",
+      // CALCULATION: count the books this member holds now and save it in "users"
+      const holdingNow = await BookModel.countDocuments({
+        "borrowers.userId": userId,
       });
+      await UserModel.findOneAndUpdate(
+        { _id: userId },
+        { booksBorrowed: holdingNow },
+      );
+
+      res.json({ book: updatedBook, msg: "Book returned." });
     } else {
       // The member doesn't have it, so BORROW it (only if a copy is available)
       // CALCULATION: count the books this member holds right now
@@ -210,10 +208,20 @@ app.put("/borrowBook/:bookId/", async (req, res) => {
           $inc: { available: -1 }, // one less copy on the shelf
           $push: { borrowers: { userId: userId, borrowedAt: new Date() } },
         },
-        { new: true }
+        { new: true },
       );
 
-      res.json({ book: updatedBook, msg: "Book borrowed." });
+      // CALCULATION: count the books this member holds now and save it in "users"
+      const holdingNow = await BookModel.countDocuments({
+        "borrowers.userId": userId,
+      });
+      const updatedUser = await UserModel.findOneAndUpdate(
+        { _id: userId },
+        { booksBorrowed: holdingNow },
+        { new: true },
+      );
+
+      res.json({ book: updatedBook, user: updatedUser, msg: "Book borrowed." });
     }
   } catch (err) {
     console.error(err);
@@ -261,7 +269,7 @@ app.put(
           const oldFilePath = path.join(
             __dirname,
             "uploads",
-            userToUpdate.profilePic
+            userToUpdate.profilePic,
           );
           fs.unlink(oldFilePath, (err) => {
             if (err) {
@@ -294,7 +302,7 @@ app.put(
       // Handle any errors during the update process
       res.status(500).json({ error: err.message });
     }
-  }
+  },
 );
 app.get("/", (req, res) => {
   res.send("Library API is running.");
