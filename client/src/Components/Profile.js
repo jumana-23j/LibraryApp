@@ -70,7 +70,7 @@ const Profile = () => {
     <Container fluid>
       <Row>
         <Col md={3}>
-          <User />
+        <User userData={user} />
         </Col>
         <Col md={4}>
           <Form onSubmit={handleUpdate}>

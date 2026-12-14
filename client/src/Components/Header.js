@@ -9,13 +9,7 @@ const Header = () => {
   const navigate = useNavigate();
 const user = useSelector((state) => state.users.user);
 
-{user.userType === "admin" && (                   
-            <NavItem>
-              <Link to="/manage">
-                <FaUsersCog id="manage" />
-              </Link>
-            </NavItem>
-          )}
+
   const handlelogout = async () => {
     dispatch(logout());
     //ensure that the state update from the logout action has been processed before proceeding to the next step.
@@ -43,6 +37,13 @@ const user = useSelector((state) => state.users.user);
               <FaUserAlt id="homeLink" />
             </Link>
           </NavItem>
+          {user.userType === "admin" && (                   
+            <NavItem>
+              <Link to="/manage">
+                <FaUsersCog id="manage" />
+              </Link>
+            </NavItem>
+          )}
           <NavItem>
             <Link to="/login" onClick={handlelogout}>
               <FaSignOutAlt id="homeLink" />

@@ -27,28 +27,18 @@ const Login = () => {
     };
     dispatch(login(userData));
   };
-
-  useEffect(() => {
+     useEffect(() => {
     if (isError) {
-      navigate("/login");
-    }
-    if (isSuccess) {
       navigate("/");
-    }
-  }, [user, isError, isSuccess, navigate]);
-
-    useEffect(() => {
-    if (isError) {
-      navigate("/login");
     } else if (isSuccess) {
       if (user && user.userType === "user") {
-        navigate("/");
+        navigate("/home");
       } else {
         navigate("/manage");
       }
     }
   }, [user, isError, isSuccess, navigate]);
-  
+
   return (
     <div>
       <Container>

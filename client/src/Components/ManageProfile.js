@@ -51,6 +51,7 @@ const ManageProfile = () => {
     // Navigate back to the manage page after the update is completed
     navigate("/manage");
   };
+  
 
   // Function to handle file input change
   const handleFileChange = (event) => {
@@ -82,6 +83,7 @@ const ManageProfile = () => {
       getUser();
     }
   }, [id]);
+
 
   useEffect(() => {
     if (!admin.email) {

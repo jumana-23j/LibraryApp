@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { getUsers, deleteUser } from "../Features/ManageUserSlice";
 import * as ENV from "../config";
 
@@ -12,7 +12,7 @@ const Manage = () => {
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
+  
   useEffect(() => {
     if (!user) {
       navigate("/");
@@ -21,18 +21,21 @@ const Manage = () => {
     }
   }, [user]);
 
-  const handleDelete = (id) => {
-    dispatch(deleteUser(id));
-    navigate("/manage");
+
+  const handleDelete = async (id) => {
+    if (window.confirm("Are you sure you want to delete this user?")) {
+      await dispatch(deleteUser(id));
+    }
   };
 
   const handleUpdate = (id) => {
-    navigate("/manageprofile/" + id);
+    navigate("/manageProfile/" + id);
   };
 
   return (
     <div>
       <h4>Manage Users</h4>
+
       <table className="table">
         <thead>
           <tr>
@@ -43,26 +46,26 @@ const Manage = () => {
             <th colSpan="2">Actions</th>
           </tr>
         </thead>
+
         <tbody>
           {allUsers.map((user) => (
             <tr key={user._id}>
               <td>
-                <img src={picURL + user.profilePic} className="userImage" />
+                <img
+                  src={picURL + user.profilePic}
+                  className="userImage"
+                  alt="User profile"
+                />
               </td>
+
               <td>{user.name}</td>
               <td>{user.email}</td>
               <td>{user.userType}</td>
+
               <td>
-                <button
-                  onClick={() => {
-                    if (window.confirm("Are you sure you want to delete this user?")) {
-                      handleDelete(user._id);
-                    }
-                  }}
-                >
-                  Delete
-                </button>
+                <button onClick={() => handleDelete(user._id)}>Delete</button>
               </td>
+
               <td>
                 <button onClick={() => handleUpdate(user._id)}>Update</button>
               </td>

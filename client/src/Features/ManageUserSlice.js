@@ -3,6 +3,8 @@ import axios from "axios";
 import * as ENV from "../config";
 import { updateUserProfile } from "./UserSlice";
 
+
+
 const initialState = {
   allUsers: [], // all the registered users (used by the admin)
   status: "idle",
@@ -36,7 +38,7 @@ export const manageUserSlice = createSlice({
   initialState, // initial value of the state
   reducers: { reset: () => initialState },
   extraReducers: (builder) => {
-    //Asynchronous actions that update the state directly,
+   //Asynchronous actions that update the state directly,
     builder
       .addCase(getUsers.pending, (state) => {
         state.status = "loading";
@@ -51,6 +53,7 @@ export const manageUserSlice = createSlice({
         state.status = "failed";
         state.iserror = action.error.message;
       })
+
       .addCase(deleteUser.pending, (state) => {
         state.status = "loading";
       })
