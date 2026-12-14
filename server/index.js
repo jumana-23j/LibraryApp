@@ -304,10 +304,9 @@ app.put(
     }
   },
 );
-app.get("/", (req, res) => {
-  res.send("Library API is running.");
-});
+
 const port = ENV.PORT || 3001;
-app.listen(port, () => {
+app.listen(3001, "0.0.0.0", () => {
   console.log(`You are connected at port: ${port}`);
 });
+
