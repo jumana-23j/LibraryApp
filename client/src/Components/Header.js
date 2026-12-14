@@ -1,14 +1,21 @@
 import { Navbar, Nav, NavItem } from "reactstrap";
 import logo from "../Images/logo-t.png";
 import { Link, useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
 import { logout } from "../Features/UserSlice";
-import { FaHome, FaUserAlt, FaSignOutAlt } from "react-icons/fa";
-
+import { useDispatch, useSelector } from "react-redux";
+import { FaHome, FaUserAlt, FaSignOutAlt, FaUsersCog } from "react-icons/fa";
 const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+const user = useSelector((state) => state.users.user);
 
+{user.userType === "admin" && (                   
+            <NavItem>
+              <Link to="/manage">
+                <FaUsersCog id="manage" />
+              </Link>
+            </NavItem>
+          )}
   const handlelogout = async () => {
     dispatch(logout());
     //ensure that the state update from the logout action has been processed before proceeding to the next step.

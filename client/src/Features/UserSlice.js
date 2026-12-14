@@ -69,6 +69,7 @@ export const updateUserProfile = createAsyncThunk(
           name: userData.name,
           password: userData.password,
           profilePic: userData.profilePic,
+          userType: userData.userType,
         },
         {
           headers: {
@@ -139,8 +140,9 @@ export const userSlice = createSlice({
       })
       .addCase(updateUserProfile.fulfilled, (state, action) => {
         // keep the old user if the server returned nothing (error case)
-        if (action.payload) state.user = action.payload;
-        state.isLoading = false;
+         // only replace the logged in user when it is HIS own profile that was updated
+        if (action.payload && action.payload._id === state.user._id)
+          state.user = action.payload;
       })
       .addCase(updateUserProfile.rejected, (state) => {
         state.isLoading = false;

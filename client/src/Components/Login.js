@@ -37,6 +37,18 @@ const Login = () => {
     }
   }, [user, isError, isSuccess, navigate]);
 
+    useEffect(() => {
+    if (isError) {
+      navigate("/login");
+    } else if (isSuccess) {
+      if (user && user.userType === "user") {
+        navigate("/");
+      } else {
+        navigate("/manage");
+      }
+    }
+  }, [user, isError, isSuccess, navigate]);
+  
   return (
     <div>
       <Container>

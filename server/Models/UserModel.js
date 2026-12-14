@@ -23,6 +23,10 @@ const UserSchema = mongoose.Schema({
     type: String,
     default: "user.png", // file name inside the /uploads folder
   },
+  userType: {            // <-- ADDED
+    type: String,
+    default: "user",
+  },
 });
 
 // "users" -> MongoDB will create/use a collection called "users"

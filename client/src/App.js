@@ -9,6 +9,8 @@ import Login from "./Components/Login";
 import Profile from "./Components/Profile";
 import Register from "./Components/Register";
 import { useSelector } from "react-redux";
+import Manage from "./Components/Manage";               
+import ManageProfile from "./Components/ManageProfile"
 
 const App = () => {
   const email = useSelector((state) => state.users.user.email);
@@ -30,6 +32,9 @@ const App = () => {
             <Route path="/login" element={<Login />}></Route>
             <Route path="/profile" element={<Profile />}></Route>
             <Route path="/register" element={<Register />}></Route>
+            <Route path="/manage" element={<Manage />}></Route>           
+            <Route path="/manageProfile/:id" element={<ManageProfile />}
+            ></Route>                      
           </Routes>
         </Row>
         <Row>

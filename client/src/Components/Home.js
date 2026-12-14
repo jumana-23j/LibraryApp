@@ -10,6 +10,10 @@ const Home = () => {
   const email = useSelector((state) => state.users.user.email);
   const navigate = useNavigate();
 
+const user = useSelector((state) => state.users.user);
+
+
+<User userData={user} />
   // if nobody is logged in, send the visitor to the login page
   useEffect(() => {
     if (!email) {
