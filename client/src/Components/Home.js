@@ -7,10 +7,10 @@ import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 
 const Home = () => {
-  //const email = useSelector((state) => state.users.user.email);
+  const email = useSelector((state) => state.users.user.email);
   const navigate = useNavigate();
 
-const user = useSelector((state) => state.users.user);
+//const user = useSelector((state) => state.users.user);
 
 
 
