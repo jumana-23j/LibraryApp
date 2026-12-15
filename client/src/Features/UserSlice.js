@@ -139,9 +139,9 @@ export const userSlice = createSlice({
         state.isLoading = true;
       })
       .addCase(updateUserProfile.fulfilled, (state, action) => {
-        // keep the old user if the server returned nothing (error case)
-        if (action.payload) state.user = action.payload;
-        state.isLoading = false;
+        // only replace the logged-in user if it is HIS OWN profile that was updated
+if (action.payload && action.payload._id === state.user._id)
+  state.user = action.payload;
       })
       .addCase(updateUserProfile.rejected, (state) => {
         state.isLoading = false;

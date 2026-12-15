@@ -32,7 +32,7 @@ const Login = () => {
       navigate("/");
     } else if (isSuccess) {
       if (user && user.userType === "user") {
-        navigate("/home");
+        navigate("/");
       } else {
         navigate("/manage");
       }

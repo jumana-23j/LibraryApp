@@ -25,7 +25,7 @@ export const deleteUser = createAsyncThunk(
   "manageUser/deleteUser",
   async (id) => {
     try {
-      const response = await axios.delete(`${ENV.SERVER_URL}/deleteUser/${id}`);
+      await axios.delete(`${ENV.SERVER_URL}/deleteUser/${id}`);
       return id;
     } catch (error) {
       console.log(error);

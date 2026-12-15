@@ -1,3 +1,4 @@
+
 services:
   client:
     build:
@@ -11,24 +12,21 @@ services:
       - server
     networks:
       - app-network
- 
+
   server:
     build:
       context: ./server
       dockerfile: Dockerfile
     ports:
       - "3001:3001"
+    env_file:
+      - ./server/.env
     environment:
       PORT: 3001
-      DB_USER: admin
-      DB_PASSWORD: admin
-      DB_NAME: LibraryDB
-      DB_CLUSTER: librarycluster.5a4y2o5.mongodb.net
+      CLIENT_URL: http://localhost:3000
     networks:
       - app-network
- 
+
 networks:
   app-network:
     driver: bridge
-
-    

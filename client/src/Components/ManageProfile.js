@@ -89,10 +89,16 @@ const ManageProfile = () => {
   };
 
   useEffect(() => {
-    if (id) {
-      getUser();
+  const getUser = async () => {
+    try {
+      // Keep your existing user-fetching code here.
+    } catch (error) {
+      console.error("Error fetching user:", error);
     }
-  }, [id]);
+  };
+
+  getUser();
+}, [id]);
 
   useEffect(() => {
     if (!admin.email) {
