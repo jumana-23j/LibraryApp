@@ -1,21 +1,33 @@
+
 import { useSelector } from "react-redux";
 import Location from "./Location";
 import * as ENV from "../config";
 
-const User = () => {
-  const user = useSelector((state) => state.users.user);
-  // profile pictures are served by the server from the /uploads folder
-  const picURL = `${ENV.SERVER_URL}/uploads/${user.profilePic}`;
+const User = ({ userData }) => {
+  const loggedInUser = useSelector(
+    (state) => state.users.user
+  );
+
+  // Show selected member when editing.
+  // Otherwise, show the logged-in member.
+  const user = userData || loggedInUser || {};
+
+  const picURL =
+    `${ENV.SERVER_URL}/uploads/${user.profilePic || "user.png"}`;
 
   return (
     <div>
-      <img src={picURL} className="userImage center" alt="profile" />
+      <img
+        src={picURL}
+        className="userImage center"
+        alt="profile"
+      />
 
       <p className="userInfos">
-        <b>{user.name}</b>
+        <b>{user.name || ""}</b>
         <br />
-        {user.email}
-        <Location />
+        {user.email || ""}
+        {!userData && <Location />}
       </p>
     </div>
   );

@@ -1,26 +1,32 @@
+
 import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { getUsers, deleteUser } from "../Features/ManageUserSlice";
+import {
+  getUsers,
+  deleteUser,
+} from "../Features/ManageUserSlice";
 import * as ENV from "../config";
 
 const Manage = () => {
   const user = useSelector((state) => state.users.user);
-  const allUsers = useSelector((state) => state.manageUsers.allUsers);
-
-  const picURL = ENV.SERVER_URL + "/uploads/";
+  const allUsers = useSelector(
+    (state) => state.manageUsers.allUsers
+  );
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  
-  useEffect(() => {
-    if (!user) {
-      navigate("/");
-    } else {
-      dispatch(getUsers());
-    }
-  }, [user]);
 
+  const picURL = ENV.SERVER_URL + "/uploads/";
+
+  useEffect(() => {
+    if (!user?.email || user.userType !== "admin") {
+      navigate("/login");
+      return;
+    }
+
+    dispatch(getUsers());
+  }, [user, navigate, dispatch]);
 
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this user?")) {
@@ -63,11 +69,15 @@ const Manage = () => {
               <td>{user.userType}</td>
 
               <td>
-                <button onClick={() => handleDelete(user._id)}>Delete</button>
+                <button onClick={() => handleDelete(user._id)}>
+                  Delete
+                </button>
               </td>
 
               <td>
-                <button onClick={() => handleUpdate(user._id)}>Update</button>
+                <button onClick={() => handleUpdate(user._id)}>
+                  Update
+                </button>
               </td>
             </tr>
           ))}

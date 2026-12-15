@@ -1,4 +1,15 @@
-import { Form, FormGroup, Input, Label, Button, Container, Row, Col, Table, Badge } from "reactstrap";
+import {
+  Form,
+  FormGroup,
+  Input,
+  Label,
+  Button,
+  Container,
+  Row,
+  Col,
+  Table,
+  Badge,
+} from "reactstrap";
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
@@ -51,7 +62,6 @@ const ManageProfile = () => {
     // Navigate back to the manage page after the update is completed
     navigate("/manage");
   };
-  
 
   // Function to handle file input change
   const handleFileChange = (event) => {
@@ -84,7 +94,6 @@ const ManageProfile = () => {
     }
   }, [id]);
 
-
   useEffect(() => {
     if (!admin.email) {
       navigate("/login");
@@ -114,24 +123,47 @@ const ManageProfile = () => {
             <input type="file" name="profilePic" onChange={handleFileChange} />
             <FormGroup>
               <Label for="name">Name</Label>
-              <Input id="name" name="name" placeholder="Name..." type="text"
-                value={userName} onChange={(e) => setUserName(e.target.value)} />
+              <Input
+                id="name"
+                name="name"
+                placeholder="Name..."
+                type="text"
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
+              />
             </FormGroup>
             <FormGroup>
               <Label for="email">Email</Label>
-              <Input id="email" name="email" placeholder="Email..." type="email"
-                value={user.email} disabled />
+              <Input
+                id="email"
+                name="email"
+                placeholder="Email..."
+                type="email"
+                value={user.email}
+                disabled
+              />
             </FormGroup>
             <FormGroup>
               <Label for="password">Password</Label>
-              <Input id="password" name="password" placeholder="Password..." type="password"
-                value={pwd} onChange={(e) => setPwd(e.target.value)} />
+              <Input
+                id="password"
+                name="password"
+                placeholder="Password..."
+                type="password"
+                value={pwd}
+                onChange={(e) => setPwd(e.target.value)}
+              />
             </FormGroup>
             <FormGroup>
               <Label for="confirmPassword">Confirm Password</Label>
-              <Input id="confirmPassword" name="confirmPassword" placeholder="Confirm Password..."
-                type="password" value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)} />
+              <Input
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Confirm Password..."
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+              />
             </FormGroup>
             <FormGroup>
               <Label for="usertype">User Type</Label>
@@ -155,18 +187,23 @@ const ManageProfile = () => {
         <Col md={5}>
           <div className="d-flex justify-content-between align-items-center mb-2">
             <h5 className="mb-0">Borrowed Books</h5>
-            <Badge color="success" pill>Books borrowed now: {myBooks.length}</Badge>
+            <Badge color="success" pill>
+              Books borrowed now: {myBooks.length}
+            </Badge>
           </div>
           <Table className="table table-striped">
             <tbody>
               {myBooks.length === 0 ? (
-                <tr><td>No borrowed books.</td></tr>
+                <tr>
+                  <td>No borrowed books.</td>
+                </tr>
               ) : (
                 myBooks.map((item) => (
                   <tr key={item.book._id}>
                     <td>{item.book.title}</td>
                     <td className="postTime">
-                      Borrowed: {moment(item.borrow.borrowedAt).format("DD MMM YYYY")}
+                      Borrowed:{" "}
+                      {moment(item.borrow.borrowedAt).format("DD MMM YYYY")}
                     </td>
                   </tr>
                 ))
